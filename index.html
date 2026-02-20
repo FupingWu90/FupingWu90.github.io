@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuping Wu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- ============================================================ CAROUSEL -->
+<div id="carousel-wrapper">
+  <div class="carousel-track" id="carousel-track">
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg,#1e3a5f 0%,#2980b9 100%);">
+      <div class="slide-inner">
+        <h2 data-lang="zh" class="lang-active">医学图像分析研究组</h2>
+        <h2 data-lang="en">Medical Image Analysis Group</h2>
+        <p>University of Oxford &nbsp;·&nbsp; Nuffield Department of Population Health</p>
+      </div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg,#1a5276 0%,#1abc9c 100%);">
+      <div class="slide-inner">
+        <h2 data-lang="zh" class="lang-active">计算医学与人工智能</h2>
+        <h2 data-lang="en">Computational Medicine &amp; AI</h2>
+        <p data-lang="zh" class="lang-active">基础模型 · 多任务学习 · 疾病标志物发现</p>
+        <p data-lang="en">Foundation Models · Multi-Task Learning · Disease Biomarkers</p>
+      </div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg,#4a235a 0%,#8e44ad 100%);">
+      <div class="slide-inner">
+        <h2 data-lang="zh" class="lang-active">研究方向</h2>
+        <h2 data-lang="en">Research Focus</h2>
+        <p data-lang="zh" class="lang-active">医学图像分割 · 域自适应 · 遗传分析</p>
+        <p data-lang="en">Medical Image Segmentation · Domain Adaptation · Genetic Analysis</p>
+      </div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg,#1e8449 0%,#52be80 100%);">
+      <div class="slide-inner">
+        <h2 data-lang="zh" class="lang-active">tbc</h2>
+        <h2 data-lang="en">tbc</h2>
+        <p> Medical Image Analysis &nbsp;·&nbsp; MICCAI</p>
+      </div>
+    </div>
+
+    <div class="carousel-slide" style="background: linear-gradient(135deg,#784212 0%,#e67e22 100%);">
+      <div class="slide-inner">
+        <h2 data-lang="zh" class="lang-active">欢迎合作</h2>
+        <h2 data-lang="en">Collaborations &amp;  Welcome</h2>
+        <p data-lang="zh" class="lang-active">欢迎国际学术合作</p>
+        <p data-lang="en">Open to international research collaborations</p>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-btn" id="carousel-prev" onclick="carouselMove(-1)">&#8249;</button>
+  <button class="carousel-btn" id="carousel-next" onclick="carouselMove(1)">&#8250;</button>
+  <div class="carousel-dots" id="carousel-dots"></div>
+</div>
+
+<!-- ============================================================ NAVIGATION -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <div class="nav-brand">Fuping Wu</div>
+      <ul class="nav-links">
+        <li><a href="#" data-section="landing" class="active" onclick="return showSection('landing',this)">
+          <span data-lang="zh" class="lang-active">首页</span><span data-lang="en">Home</span>
+        </a></li>
+        <li><a href="#" data-section="home" onclick="return showSection('home',this)">
+          <span data-lang="zh" class="lang-active">主页</span><span data-lang="en">About</span>
+        </a></li>
+        <li><a href="#" data-section="research" onclick="return showSection('research',this)">
+          <span data-lang="zh" class="lang-active">科研</span><span data-lang="en">Research</span>
+        </a></li>
+        <li><a href="#" data-section="teaching" onclick="return showSection('teaching',this)">
+          <span data-lang="zh" class="lang-active">教学</span><span data-lang="en">Teaching</span>
+        </a></li>
+        <li><a href="#" data-section="team" onclick="return showSection('team',this)">
+          <span data-lang="zh" class="lang-active">团队</span><span data-lang="en">Team</span>
+        </a></li>
+        <li><a href="#" data-section="news" onclick="return showSection('news',this)">
+          <span data-lang="zh" class="lang-active">消息发布</span><span data-lang="en">News</span>
+        </a></li>
+        <li><a href="#" data-section="contact" onclick="return showSection('contact',this)">
+          <span data-lang="zh" class="lang-active">联系</span><span data-lang="en">Contact</span>
+        </a></li>
+      </ul>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ LANDING PAGE -->
+<div id="section-landing" class="page-section active">
+  <div class="container">
+    <div class="landing-wrap">
+      <h2 class="section-title">
+        <span data-lang="zh" class="lang-active">最新进展</span>
+        <span data-lang="en">Latest News</span>
+      </h2>
+      <div class="news-grid" id="landing-news-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ HOME / BIO -->
+<div id="section-home" class="page-section">
+  <div class="container">
+    <div class="bio-layout">
+      <aside class="bio-sidebar">
+        <img src="./selfish.jpg" alt="Fuping Wu" class="bio-photo" onerror="this.style.display='none'">
+        <div class="bio-info-card">
+          <div class="bio-name">Fuping Wu (吴富平)</div>
+          <div class="bio-title-text">
+            <span data-lang="zh" class="lang-active">博士后研究员</span>
+            <span data-lang="en">Postdoctoral Researcher</span>
+          </div>
+          <div class="bio-info-item">
+            <span class="bio-icon">🏛️</span>
+            <span>University of Oxford</span>
+          </div>
+          <div class="bio-info-item">
+            <span class="bio-icon">🏢</span>
+            <span>Nuffield Department of Population Health</span>
+          </div>
+          <div class="bio-info-item">
+            <span class="bio-icon">📧</span>
+            <a href="mailto:fuping_wu@outlook.com">fuping_wu@outlook.com</a>
+          </div>
+          <div class="bio-links">
+            <a href="mailto:fuping_wu@outlook.com" class="bio-link-btn">📧 Email</a>
+            <a href="https://scholar.google.com/citations?view_op=list_works&hl=zh-CN&user=iRjRlWQAAAAJ" class="bio-link-btn" target="_blank">📚 Google Scholar</a>
+            <a href="https://github.com/FupingWu90" class="bio-link-btn" target="_blank">💻 GitHub</a>
+            <a href="./a.pdf" class="bio-link-btn" target="_blank">📄 CV / 简历</a>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="bio-content">
+          <h2>
+            <span data-lang="zh" class="lang-active">关于我</span>
+            <span data-lang="en">About</span>
+          </h2>
+
+          <div data-lang-block="zh" class="lang-active">
+            <p>吴富平现为帝国理工学院NHLI博后。2022.06-2025.12作为牛津大学纽菲尔德人口健康系博士后研究员，从事医学图像分析研究。导师为
+              <a href="https://www.bdi.ox.ac.uk/Team/bartek-papiez" target="_blank">Bartlomiej Papiez 教授</a>，
+              共同负责人为 <a href="https://www.bdi.ox.ac.uk/Team/t-e-nichols" target="_blank">Thomas E. Nichols 教授</a>。</p>
+            <p>2021年于复旦大学统计系获得博士学位，师从
+              <a href="http://www.sdspeople.fudan.edu.cn/zhuangxiahai/" target="_blank">庄小海教授</a>与
+              <a href="https://engineering.princeton.edu/faculty/jianqing-fan" target="_blank">范剑青教授</a>。
+              博士课题主要聚焦于多模态医学图像分割中的域自适应，以及图像分类与分割的半监督学习。</p>
+            <p>目前研究方向为疾病相关特征提取的基础模型与多任务学习，旨在发现能反映疾病进展的生物标志物或表型，
+              用于遗传分析。</p>
+
+            <h3>研究方向</h3>
+            <ul>
+              <li>医学图像分割与分析</li>
+              <li>域自适应与迁移学习</li>
+              <li>半监督与自监督学习</li>
+              <li>医学图像基础模型</li>
+              <li>多任务与协同学习</li>
+              <li>影像遗传学与生物标志物发现</li>
+            </ul>
+
+            <h3>教育经历</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">2017.09 – 2021.07</div>
+                <div class="timeline-content"><strong>博士，统计学</strong> — 复旦大学<br><small>导师：庄小海教授 &amp; 范剑青教授</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2013.09 – 2016.07</div>
+                <div class="timeline-content"><strong>硕士，应用数学</strong> — 武汉大学</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2008.09 – 2012.07</div>
+                <div class="timeline-content"><strong>学士，医学检验</strong><br>华中科技大学同济医学院</div>
+              </div>
+            </div>
+
+            <h3>工作经历</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">2026.01 – 至今</div>
+                <div class="timeline-content"><strong>博士后研究员</strong><br>帝国理工学院NHLI<br><small>项目：基于心电图的心脏起搏研究</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2022.06 – 2025.12</div>
+                <div class="timeline-content"><strong>博士后研究员</strong><br>牛津大学纽菲尔德人口健康系<br><small>项目：基于机器学习的医学影像与遗传数据融合</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2016.07 – 2017.07</div>
+                <div class="timeline-content"><strong>科研助理</strong> — 上海交通大学</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-lang-block="en">
+            <p>Fuping Wu is a postdoctoral researcher in Imperial College London, before which he worked in medical image analysis at the
+              <a href="https://www.ndph.ox.ac.uk/" target="_blank">Nuffield Department of Population Health, University of Oxford</a>.
+              He is supervised by <a href="https://www.bdi.ox.ac.uk/Team/bartek-papiez" target="_blank">Prof. Bartlomiej Papiez</a>
+              and co-PI <a href="https://www.bdi.ox.ac.uk/Team/t-e-nichols" target="_blank">Prof. Thomas E. Nichols</a>.</p>
+            <p>He obtained his PhD from the Department of Statistics, Fudan University in 2021, supervised by
+              <a href="http://www.sdspeople.fudan.edu.cn/zhuangxiahai/" target="_blank">Prof. Xiahai Zhuang</a> and
+              <a href="https://engineering.princeton.edu/faculty/jianqing-fan" target="_blank">Prof. Jianqing Fan</a>.
+              His PhD focused on domain adaptation for multi-modal medical image segmentation, and semi-supervised learning.</p>
+            <p>Currently he works on foundation models and multi-task learning for disease-related feature extraction,
+              aiming to identify meaningful biomarkers indicating disease progress for genetic analysis.
+              Future interests include federated learning, reinforcement learning, image registration, and incremental learning.</p>
+
+            <h3>Research Interests</h3>
+            <ul>
+              <li>Medical Image Segmentation &amp; Analysis</li>
+              <li>Domain Adaptation &amp; Transfer Learning</li>
+              <li>Semi-supervised &amp; Self-supervised Learning</li>
+              <li>Foundation Models for Medical Imaging</li>
+              <li>Multi-task &amp; Cooperative Learning</li>
+              <li>Imaging Genetics &amp; Biomarker Discovery</li>
+            </ul>
+
+            <h3>Education</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">2017.09 – 2021.07</div>
+                <div class="timeline-content"><strong>PhD, Statistics</strong> — Fudan University, Shanghai<br><small>Supervised by Prof. Xiahai Zhuang &amp; Prof. Jianqing Fan</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2013.09 – 2016.07</div>
+                <div class="timeline-content"><strong>Master, Applied Mathematics</strong> — Wuhan University</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2008.09 – 2012.07</div>
+                <div class="timeline-content"><strong>Bachelor, Medical Laboratory Science</strong><br>Tongji Medical College, Huazhong University of Science and Technology</div>
+              </div>
+            </div>
+
+            <h3>Experience</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">2026.01 – Present</div>
+                <div class="timeline-content"><strong>Postdoctoral Researcher</strong><br>NHLI, Imperial College London<br><small>Project: ECGi and Pacemaker Analysis</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2022.06 – 2025.12</div>
+                <div class="timeline-content"><strong>Postdoctoral Researcher</strong><br>Nuffield Department of Population Health, University of Oxford<br><small>Project: Integration of Medical Imaging and Genetic Data Using Machine Learning</small></div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2016.07 – 2017.07</div>
+                <div class="timeline-content"><strong>Research Assistant</strong> — Shanghai Jiao Tong University</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ RESEARCH -->
+<div id="section-research" class="page-section">
+  <div class="container">
+    <div class="research-layout">
+      <aside class="research-filters">
+        <label class="filter-label">
+          <span data-lang="zh" class="lang-active">类型</span>
+          <span data-lang="en">Type</span>
+        </label>
+        <select class="filter-select" id="pub-type-filter" onchange="filterPublications()">
+          <option value="all" data-zh="全部" data-en="All">全部</option>
+          <option value="文章" data-zh="文章" data-en="Article">文章</option>
+          <option value="专利" data-zh="专利" data-en="Patent">专利</option>
+        </select>
+        <label class="filter-label">
+          <span data-lang="zh" class="lang-active">年份</span>
+          <span data-lang="en">Year</span>
+        </label>
+        <select class="filter-select" id="pub-year-filter" onchange="filterPublications()">
+          <option value="all" data-zh="所有" data-en="All">所有</option>
+        </select>
+        <div class="pub-count" id="pub-count"></div>
+      </aside>
+      <main>
+        <h2 class="section-title">
+          <span data-lang="zh" class="lang-active">发表成果</span>
+          <span data-lang="en">Publications</span>
+        </h2>
+        <div class="pub-list" id="pub-list"></div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ TEACHING -->
+<div id="section-teaching" class="page-section">
+  <div class="container">
+    <div class="teaching-content">
+      <h2 class="section-title">
+        <span data-lang="zh" class="lang-active">教学课程</span>
+        <span data-lang="en">Teaching</span>
+      </h2>
+      <div id="teaching-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ TEAM -->
+<div id="section-team" class="page-section">
+  <div class="container">
+    <div class="team-content">
+      <h2 class="section-title">
+        <span data-lang="zh" class="lang-active">团队成员</span>
+        <span data-lang="en">Team Members</span>
+      </h2>
+      <div class="filter-bar" id="team-filter-bar">
+        <button class="filter-btn active" onclick="filterTeam('all',this)">
+          <span data-lang="zh" class="lang-active">所有</span><span data-lang="en">All</span>
+        </button>
+        <button class="filter-btn" onclick="filterTeam('博后',this)">
+          <span data-lang="zh" class="lang-active">博后</span><span data-lang="en">Postdoc</span>
+        </button>
+        <button class="filter-btn" onclick="filterTeam('博士',this)">
+          <span data-lang="zh" class="lang-active">博士</span><span data-lang="en">PhD</span>
+        </button>
+        <button class="filter-btn" onclick="filterTeam('硕士',this)">
+          <span data-lang="zh" class="lang-active">硕士</span><span data-lang="en">Master</span>
+        </button>
+        <button class="filter-btn" onclick="filterTeam('已毕业',this)">
+          <span data-lang="zh" class="lang-active">已毕业</span><span data-lang="en">Alumni</span>
+        </button>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ NEWS PAGE -->
+<div id="section-news" class="page-section">
+  <div class="container">
+    <div class="news-page-content">
+      <h2 class="section-title">
+        <span data-lang="zh" class="lang-active">消息发布</span>
+        <span data-lang="en">News &amp; Updates</span>
+      </h2>
+
+      <div class="hiring-box" id="hiring-box">
+        <h3>
+          <span data-lang="zh" class="lang-active">🎯 哈哈哈</span>
+          <span data-lang="en">🎯 Openings: Postdoc &amp; Research Assistant</span>
+        </h3>
+        <p data-lang-block="zh" class="lang-active">
+          
+          欢迎联系：<a href="mailto:fuping_wu@outlook.com">fuping_wu@outlook.com</a>
+        </p>
+        <p data-lang-block="en">
+          We are recruiting postdoctoral researchers and research assistants interested in medical image analysis,
+          machine learning, and imaging genetics. Qualified candidates please contact:
+          <a href="mailto:fuping_wu@outlook.com">fuping_wu@outlook.com</a>
+        </p>
+      </div>
+
+      <div class="news-full-list" id="news-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CONTACT -->
+<div id="section-contact" class="page-section">
+  <div class="container">
+    <div class="contact-content">
+      <h2 class="section-title">
+        <span data-lang="zh" class="lang-active">联系方式</span>
+        <span data-lang="en">Contact</span>
+      </h2>
+      <div class="contact-layout">
+        <div class="contact-card">
+          <h3>
+            <span data-lang="zh" class="lang-active">联系信息</span>
+            <span data-lang="en">Contact Information</span>
+          </h3>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div class="contact-text">
+              <strong><span data-lang="zh" class="lang-active">电子邮件</span><span data-lang="en">Email</span></strong>
+              <a href="mailto:fuping_wu@outlook.com">fuping_wu@outlook.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🏛️</span>
+            <div class="contact-text">
+              <strong><span data-lang="zh" class="lang-active">所在机构</span><span data-lang="en">Institution</span></strong>
+              Nuffield Department of Population Health<br>University of Oxford
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📚</span>
+            <div class="contact-text">
+              <strong>Google Scholar</strong>
+              <a href="https://scholar.google.com/citations?view_op=list_works&hl=zh-CN&user=iRjRlWQAAAAJ" target="_blank">
+                <span data-lang="zh" class="lang-active">查看学术主页</span>
+                <span data-lang="en">View profile</span>
+              </a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">💻</span>
+            <div class="contact-text">
+              <strong>GitHub</strong>
+              <a href="https://github.com/FupingWu90" target="_blank">github.com/FupingWu90</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📄</span>
+            <div class="contact-text">
+              <strong>CV / <span data-lang="zh" class="lang-active">简历</span><span data-lang="en">Curriculum Vitae</span></strong>
+              <a href="./a.pdf" target="_blank">
+                <span data-lang="zh" class="lang-active">下载 PDF</span>
+                <span data-lang="en">Download PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>
+            <span data-lang="zh" class="lang-active">地址 &amp; 合作者</span>
+            <span data-lang="en">Address &amp; Supervisors</span>
+          </h3>
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div class="contact-text">
+              <strong><span data-lang="zh" class="lang-active">通讯地址</span><span data-lang="en">Postal Address</span></strong>
+              Nuffield Department of Population Health<br>
+              Richard Doll Building<br>
+              Old Road Campus<br>
+              Oxford, OX3 7LF<br>
+              United Kingdom
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">👨‍🏫</span>
+            <div class="contact-text">
+              <strong><span data-lang="zh" class="lang-active">导师 / 合作者</span><span data-lang="en">Supervisors / PIs</span></strong>
+              <span data-lang-block="zh" class="lang-active">
+                负责导师：<a href="https://www.bdi.ox.ac.uk/Team/bartek-papiez" target="_blank">Bartlomiej Papiez 教授</a><br>
+                共同负责人：<a href="https://www.bdi.ox.ac.uk/Team/t-e-nichols" target="_blank">Thomas E. Nichols 教授</a>
+              </span>
+              <span data-lang-block="en">
+                Line Manager: <a href="https://www.bdi.ox.ac.uk/Team/bartek-papiez" target="_blank">Prof. Bartlomiej Papiez</a><br>
+                Co-PI: <a href="https://www.bdi.ox.ac.uk/Team/t-e-nichols" target="_blank">Prof. Thomas E. Nichols</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <p>© 2025 Fuping Wu &nbsp;·&nbsp; University of Oxford &nbsp;·&nbsp;
+    <a href="mailto:fuping_wu@outlook.com">fuping_wu@outlook.com</a>
+  </p>
+</footer>
+
+<script src="./js/data.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
